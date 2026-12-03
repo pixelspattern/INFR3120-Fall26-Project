@@ -2,6 +2,21 @@ var express = require('express');
 var Session = require('../models/Session');
 var router = express.Router();
 
+// Display all workout sessions on the Sessions page
+router.get('/', function (req, res, next) {
+    Session.find()
+        .sort({ date: -1 })
+        .then(function (sessions) {
+            res.render('sessions', {
+                title: 'Sessions',
+                sessions: sessions
+            });
+        })
+        .catch(function (error) {
+            next(error);
+        });
+});
+
 // Display the Log a Session form
 router.get('/new', function (req, res, next) {
     res.render('new-session', { title: 'Log a Session' });
