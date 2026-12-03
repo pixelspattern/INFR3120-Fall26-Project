@@ -366,6 +366,9 @@ body {
   color: #E3E3E3;
 }
 
+footer a {
+  text-decoration: none;
+}
 
 /* Tablet Screen */
 
