@@ -13,6 +13,31 @@ var sessionsRouter = require('./routes/sessions');
 var usersRouter = require('./routes/users');
 
 var app = express();
+//Mongo db connection
+let session=require('express-session');
+let passport=require('passport');
+let passportLocal=require('passport-local');
+let localStrategy=passportLocal.Strategy;
+let flash=require('connect-flash');
+
+//Session
+app.use(session({
+  secret:"Somesecret",
+  saveUninitialized:false,
+  resave:false,
+}))
+let userModel=require('./models/user');
+let User=userModel.User;
+
+//intialize flash
+app.use(flash());
+//serialize and deserialize the user info
+passport.use(User.createStrategy());
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
+//initalize the passport
+app.use(passport.initialize());
+app.use(passport.session());
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
