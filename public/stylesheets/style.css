@@ -77,6 +77,9 @@ body {
   color: #A65335;
 }
 
+.main-nav .nav-link.active {
+  font-weight: 700;
+}
 
 /* Homepage Hero Section */
 
