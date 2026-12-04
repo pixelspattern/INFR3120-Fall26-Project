@@ -19,6 +19,9 @@
                             <th>Duration</th>
                             <th>Intensity</th>
                             <th>Notes</th>
+                            <% if (user) { %>
+                                <th>Actions</th>
+                                <% } %>
                         </tr>
                     </thead>
 
@@ -26,21 +29,42 @@
                         <% if (sessions.length> 0) { %>
                             <% sessions.forEach(function(session) { %>
                                 <tr>
-                                    <td>
+                                    <td data-label="Date">
+
                                         <%= session.date.toLocaleDateString() %>
                                     </td>
-                                    <td>
+                                    <td data-label="Workout Type">
                                         <%= session.type %>
                                     </td>
-                                    <td>
+                                    <td data-label="Duration">
                                         <%= session.duration %> minutes
                                     </td>
-                                    <td>
+                                    <td data-label="Intensity">
                                         <%= session.intensity %>
                                     </td>
-                                    <td>
+                                    <td data-label="Notes">
                                         <%= session.notes || '-' %>
                                     </td>
+
+                                    <% if (user) { %>
+                                        <td class="session-actions" data-label="Actions">
+
+                                            <a href="/sessions/<%= session._id %>/edit" class="edit-button">
+                                                Edit
+                                            </a>
+
+                                            <form action="/sessions/<%= session._id %>/delete" method="POST"
+                                                onsubmit="return confirm('Are you sure you want to delete this workout?');">
+
+                                                <button type="submit" class="delete-button">
+                                                    Delete
+                                                </button>
+
+                                            </form>
+
+                                        </td>
+                                        <% } %>
+
                                 </tr>
                                 <% }); %>
                                     <% } %>

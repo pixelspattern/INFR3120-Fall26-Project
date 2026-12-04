@@ -14,20 +14,20 @@ var usersRouter = require('./routes/users');
 
 var app = express();
 //Mongo db connection
-let session=require('express-session');
-let passport=require('passport');
-let passportLocal=require('passport-local');
-let localStrategy=passportLocal.Strategy;
-let flash=require('connect-flash');
+let session = require('express-session');
+let passport = require('passport');
+let passportLocal = require('passport-local');
+let localStrategy = passportLocal.Strategy;
+let flash = require('connect-flash');
 
 //Session
 app.use(session({
-  secret:"Somesecret",
-  saveUninitialized:false,
-  resave:false,
+  secret: "Somesecret",
+  saveUninitialized: false,
+  resave: false,
 }))
-let userModel=require('./models/user');
-let User=userModel.User;
+let userModel = require('./models/user');
+let User = userModel.User;
 
 //intialize flash
 app.use(flash());
@@ -39,10 +39,12 @@ passport.deserializeUser(User.deserializeUser());
 app.use(passport.initialize());
 app.use(passport.session());
 
-app.use((req,res,next) => {
-  res.locals.user=req.user;
+app.use((req, res, next) => {
+  res.locals.user = req.user;
+  res.locals.currentPath = req.path;
   next();
-})
+});
+
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
@@ -59,12 +61,12 @@ app.use('/sessions', sessionsRouter);
 app.use('/users', usersRouter);
 
 // catch 404 and forward to error handler
-app.use(function(req, res, next) {
+app.use(function (req, res, next) {
   next(createError(404));
 });
 
 // error handler
-app.use(function(err, req, res, next) {
+app.use(function (err, req, res, next) {
   // set locals, only providing error in development
   res.locals.message = err.message;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
