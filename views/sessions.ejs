@@ -19,6 +19,7 @@
                             <th>Duration</th>
                             <th>Intensity</th>
                             <th>Notes</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
 
@@ -41,6 +42,24 @@
                                     <td>
                                         <%= session.notes || '-' %>
                                     </td>
+
+                                    <td class="session-actions">
+
+                                        <a href="/sessions/<%= session._id %>/edit" class="edit-button">
+                                            Edit
+                                        </a>
+
+                                        <form action="/sessions/<%= session._id %>/delete" method="POST"
+                                            onsubmit="return confirm('Are you sure you want to delete this workout?');">
+
+                                            <button type="submit" class="delete-button">
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
                                 </tr>
                                 <% }); %>
                                     <% } %>
