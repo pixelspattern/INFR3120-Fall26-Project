@@ -68,7 +68,7 @@ body {
 .main-nav .nav-link {
   color: #777B80;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 400;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -90,10 +90,12 @@ body {
 }
 
 .hero h1 {
-  max-width: 750px;
+  max-width: 100%;
   margin: 0 auto 18px;
+  text-align: center;
   color: #292D32;
-  font-size: 43px;
+  font-size: 40px;
+  white-space: nowrap;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -1px;
@@ -126,6 +128,35 @@ body {
   transform: translateY(-2px);
 }
 
+/* Homepage Feature Sections */
+
+.home-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 950px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.home-feature h2 {
+  margin: 0 0 10px;
+  font-size: 30px;
+}
+
+.home-feature h3 {
+  margin: 0 0 8px;
+  color: #292D32;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.home-feature p {
+  margin: 0;
+  color: #777B80;
+  font-size: 14px;
+  line-height: 1.6;
+}
 
 /* Recent Sessions Section */
 
