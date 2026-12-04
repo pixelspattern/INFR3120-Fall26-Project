@@ -224,6 +224,44 @@ body {
   border-bottom: 1px solid #D2B99D;
 }
 
+/* Edit and Delete Buttons */
+
+.edit-button,
+.delete-button {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 85px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid #8A5A3B;
+  border-radius: 8px;
+  background-color: #8A5A3B;
+  color: #FFFFFF;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  line-height: 36px;
+  cursor: pointer;
+  transition: background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.edit-button:hover,
+.delete-button:hover {
+  background-color: #704633;
+  border-color: #704633;
+  color: #FFFFFF;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+/* Spacing between Edit and Delete Buttons */
+.sessions-table .session-actions form {
+  margin-top: 12px;
+}
+
 .empty-state {
   padding: 35px 20px;
   text-align: center;
@@ -669,8 +707,8 @@ body {
   }
 
   .sessions-table .session-actions form {
-    display: inline-block;
-    margin: 0 0 0 6px;
+    display: block;
+    margin: 8px 0 0 0;
   }
 
   .session-form-section {
