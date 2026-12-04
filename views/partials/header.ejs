@@ -29,7 +29,16 @@
         <nav class="main-nav">
             <a href="/" class="nav-link">Home</a>
             <a href="/sessions" class="nav-link">Sessions</a>
+            
+        <%if (user){%>
+        <!--Logged in: show log a session and logout only-->
             <a href="/sessions/new" class="nav-link">Log a Session</a>
+            <a href="/logout" class="nav-link">Logout</a>
+        <% }else{%>
+            <!--Logged out: show login only (Register in linked from login page) -->
+            <a href="/login" class="nav-link">Login</a>
+
+        <%}%>        
         </nav>
 
     </header>
