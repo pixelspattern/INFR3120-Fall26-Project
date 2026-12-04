@@ -39,6 +39,10 @@ passport.deserializeUser(User.deserializeUser());
 app.use(passport.initialize());
 app.use(passport.session());
 
+app.use((req,res,next) => {
+  res.locals.user=req.user;
+  next();
+})
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
@@ -50,6 +54,7 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
+app.use('/', require('./routes/auth'));
 app.use('/sessions', sessionsRouter);
 app.use('/users', usersRouter);
 
