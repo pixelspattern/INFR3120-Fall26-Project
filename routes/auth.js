@@ -13,7 +13,7 @@ router.get('/login',(req,res)=>{
 
 //Process the login form
 router.post('/login', passport.authenticate('local',{
-    successRedirect:'/sessions',
+    successRedirect:'/sessions/new',
     failureRedirect:'/login',
     failureFlash:'Invalid username or password'
 }));
@@ -32,7 +32,7 @@ router.post('/register', async(req,res,next)=>{
             displayName:req.body.displayName
         });
         await User.register(newUser, req.body.password);
-        req.login(newUser, err=> err ? next(err) : res.redirect('/sessions'));
+        req.login(newUser, err=> err ? next(err) : res.redirect('/sessions/new'));
     }catch(err){
         req.flash('error', err.message); //User with given username is registered
     }
