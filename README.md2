@@ -1,0 +1,413 @@
+GymBuddy – INFR3120 Fall 2026 Project (Part 2)
+
+Course: INFR3120U – Web and Scripting Programming
+Project: GymBuddy – Workout Tracking Web Application
+Team Members: Matthew Kiprenko, Rohaan Khan, and Mariam Rasheed
+
+Live Website: https://infr3120-fall26-project-kyas.onrender.com
+
+GitHub Repository: https://github.com/pixelspattern/INFR3120-Fall26-Project
+
+Introduction:
+
+GymBuddy is a workout tracking web application that allows users to record, manage, and review their workout sessions in one place. 
+The application helps users organize their workout information, including workout type, date, duration, intensity, and additional notes.
+
+For Project Part 2, the original GymBuddy application was expanded with user authentication, registration, login, logout, and workout 
+management features. Users can create an account, log in, and access the available workout management features. 
+The application also includes Edit and Delete functionality, with authentication protection for these actions.
+The website was redesigned to improve its appearance, navigation, and responsiveness across desktop, tablet, and mobile devices. 
+The application continues to use MongoDB Atlas to store workout records and user account information.
+The main goal of this release is to provide a complete and user friendly workout tracking application that allows users to manage their 
+workout information.
+
+Technologies Used:
+The following technologies and tools were used to develop GymBuddy:
+- Node.js: JavaScript runtime used to run the application.
+- Express.js: Web framework used to manage the application, middleware, and routes.
+- Express Generator: Used to generate the initial Express project structure.
+- EJS: Template engine used to display dynamic website pages.
+- MongoDB Atlas: Cloud database used to store workout sessions and user account information.
+- Mongoose: Used to connect the application to MongoDB and define database models.
+- Passport.js: Used to implement user authentication.
+- Passport Local: Used with Passport to authenticate users using their usernames and passwords.
+- Passport Local Mongoose: Used to manage local user authentication and password handling.
+- Express Session: Used to maintain user login sessions.
+- Connect Flash: Used to display temporary messages, such as login errors and registration messages.
+- dotenv: Used to load environment variables, including the MongoDB connection string.
+- HTML and EJS: Used to structure and display the website pages and forms.
+- CSS: Used to style the website and create responsive layouts.
+- Bootstrap 5.3.3: Used through its CDN for additional styling support.
+- Font Awesome: Used to display the GitHub icon in the footer.
+- Git and GitHub: Used for version control and group collaboration.
+- Render: Used to deploy the web application online.
+
+Project Structure:
+The project was created using Express Generator with EJS as the view engine. The main folders and files are organized as follows:
+INFR3120-Fall26-Project
+|
+|-- bin
+|   |-- www
+|
+|-- config
+|   |-- database.js
+|
+|-- models
+|   |-- Session.js
+|   |-- user.js
+|
+|-- public
+|   |-- images
+|   |   |-- logo.png
+|   |
+|   |-- stylesheets
+|       |-- fontawesome
+|       |-- style.css
+|
+|-- routes
+|   |-- auth.js
+|   |-- index.js
+|   |-- sessions.js
+|   |-- users.js 
+|
+|-- views
+|   |-- partials
+|   |   |-- footer.ejs
+|   |   |-- header.ejs
+|   |
+|   |-- edit-session.ejs
+|   |-- error.ejs
+|   |-- index.ejs
+|   |-- login.ejs
+|   |-- new-session.ejs
+|   |-- register.ejs
+|   |-- sessions.ejs
+|
+|-- .env
+|-- .gitignore
+|-- app.js
+|-- package-lock.json
+|-- package.json
+|-- Project Group responsibilities.docx
+|-- README.md
+|-- README.md2
+
+The .env file is created locally and is not included in the public GitHub repository because it contains private database credentials.
+
+Main Folders and Files:
+
+bin/www:
+This file starts the Express application and creates the HTTP server. It also handles the application port. 
+The project uses the port provided by the hosting environment when available and uses port 3000 as the local default.
+
+config/database.js:
+This file manages the connection between the application and the MongoDB Atlas database. 
+It uses Mongoose and reads the database connection string from the MONGODB_URI environment variable.
+When the connection succeeds, a confirmation message is displayed in the terminal. Connection errors are also displayed in the terminal.
+
+models/Session.js:
+This file contains the Mongoose schema and model for workout sessions. It defines the information stored for each workout, 
+including workout type, date, duration, intensity, and notes.
+The schema includes validation rules for required fields and permitted values.
+
+models/user.js:
+This file contains the Mongoose user model used for account registration and authentication.
+It uses the Passport Local Mongoose plugin to support local authentication. This allows the application to register users and 
+authenticate them using their usernames and passwords.
+
+public/images/:
+This folder stores the website's image files, including the GymBuddy team logo.
+
+public/stylesheets/style.css:
+This file contains the custom CSS used to style the website. 
+It controls the homepage, header, navigation, forms, sessions table, buttons, footer, and responsive layouts for different screen sizes.
+
+routes/auth.js:
+This file manages the user authentication routes. 
+It handles displaying the Login and Register pages, processing login and registration forms, and logging users out.
+Passport is used to authenticate users. After successful registration or login, users are redirected to the workout session page.
+
+routes/index.js:
+This file contains the homepage GET route. It displays the GymBuddy homepage.
+
+routes/sessions.js:
+This file manages workout session functionality. 
+It includes routes for displaying workout sessions, opening the Log a Session form, creating workout records, displaying the Edit form, 
+updating existing records, and deleting records.
+Authentication middleware is used to protect the Edit and Delete routes so that users must be logged in before performing these actions.
+
+routes/users.js:
+This file was automatically created by Express Generator. 
+It contains a basic /users route that displays a placeholder response. 
+It is not used for GymBuddy's main application features.
+
+views/partials/header.ejs:
+This partial contains the shared HTML document structure, page title, Bootstrap stylesheet link, Font Awesome stylesheet, 
+custom CSS link, GymBuddy logo, website name, and navigation links.
+It is included in the website pages to maintain a consistent header and navigation layout.
+
+views/partials/footer.ejs:
+This partial contains the shared footer. 
+It displays the project copyright information, team members, and a link to the GitHub repository with a Font Awesome GitHub icon.
+
+views/index.ejs:
+This file displays the GymBuddy homepage. It introduces the application, explains its main features, and includes a Log In button 
+that directs users to the login page.
+
+views/sessions.ejs:
+This file displays workout records retrieved from MongoDB. 
+It presents the workout information in a sessions table and provides Edit and Delete actions for logged in users.
+
+views/new-session.ejs:
+This file contains the Log a Session form. Users can enter workout details and submit the form to save a new workout session.
+
+views/edit-session.ejs:
+This file contains the Edit Session form. 
+It displays the selected workout's existing information so that users can update the details and save their changes.
+
+views/login.ejs:
+This file contains the Login form. Users enter their username and password to access their account.
+
+views/register.ejs:
+This file contains the Register form. New users can create an account by entering their account information.
+
+views/error.ejs:
+This file displays error information when an application error occurs.
+
+app.js:
+This is the main Express application file. 
+It loads environment variables, connects to MongoDB, configures EJS, and sets up the application's middleware.
+It also configures Express sessions, Passport authentication, and flash messages. 
+The file makes the logged in user information available to the EJS views and connects the application's routes.
+
+package.json and package-lock.json:
+These files contain the project's dependencies and package information. 
+The package.json file also includes the start command used to run the application.
+
+.env:
+This file stores the MongoDB connection string as an environment variable. 
+It is not committed to GitHub because it contains private database connection information.
+
+.gitignore:
+This file prevents files and folders such as node_modules/ and .env from being added to the Git repository.
+
+Project Group responsibilities.docx:
+This document contains the group's project information and assigned responsibilities.
+
+Main Website Features:
+
+Homepage:
+The homepage introduces GymBuddy and explains its purpose. It includes the GymBuddy logo, website name, and navigation links.
+The homepage was redesigned for Project Part 2 to provide a cleaner and more organized appearance. 
+It contains the main introduction and feature information inside a single section.
+A Log In button is included to direct users to the Login page.
+
+Sessions Page:
+The Sessions page displays workout records retrieved from MongoDB Atlas.
+Each workout record displays:
+- Date
+- Workout Type
+- Duration
+- Intensity
+- Notes
+The page uses EJS to display the records retrieved from the database.
+If no workout sessions are available, an empty state message is displayed.
+
+User Registration:
+The Register page allows new users to create a GymBuddy account using a username and password.
+Registration is handled through the authentication routes in routes/auth.js. 
+The application uses the Passport Local Mongoose plugin to register users and manage their authentication information.
+User account information is stored in the MongoDB Atlas database.
+After successful registration, the user is logged in and redirected to the workout session form.
+
+User Login:
+The Login page allows registered users to access their accounts.
+Users enter their username and password. Passport Local is used to authenticate the submitted login information.
+If the credentials are correct, the user is successfully logged in and redirected to the workout session form. 
+If authentication fails, the user is redirected back to the Login page and an error message is displayed.
+
+User Logout:
+Logged in users can select the Logout navigation item to end their login session.
+The logout route is located in routes/auth.js. After logging out, the user is redirected to the homepage.
+
+Log a Session:
+The Log a Session page allows users to enter information about a completed workout.
+The form includes the following fields:
+- Workout Type: Cardio, Running, Weight Training, Boxing, Yoga, or Other.
+- Date: The date of the workout.
+- Duration: The workout duration in minutes.
+- Intensity: Low, Medium, or High.
+- Notes: Optional additional information about the workout.
+After the form is submitted, the application processes the information through the POST route in routes/sessions.js and 
+saves the workout record to MongoDB.
+
+Edit Workout Sessions:
+The Edit feature allows logged in users to update an existing workout session.
+When a user selects the Edit button, the application opens the Edit Session page with the existing workout information already filled in.
+Users can update the workout details and save their changes. The updated information is then saved to MongoDB.
+
+Delete Workout Sessions:
+The Delete feature allows logged in users to remove an existing workout session.
+When a user selects the Delete button, a confirmation pop up appears before the deletion is processed.
+If the user confirms the action, the application deletes the selected workout record from MongoDB.
+
+Authentication Protection:
+Authentication protection was added to the workout management features.
+The application includes middleware in routes/sessions.js that checks whether a user is logged in before allowing access to the 
+Edit and Delete routes.
+The Edit and Delete actions are also displayed only to logged in users. 
+This helps prevent users who are not authenticated from accessing these management features.
+
+Navigation:
+The shared header contains the website navigation links.
+When a user is logged out, the navigation bar displays Home, Sessions, and Login.
+When a user is logged in, the navigation bar displays Home, Sessions, Log a Session, and Logout.
+The navigation links change depending on the user's login status. 
+The current page's navigation link is also displayed in bold to help users identify which page they are viewing.
+On the Sessions page, the Edit and Delete options are only displayed to logged in users. 
+This allows authenticated users to manage their existing workout sessions.
+
+Responsive Design:
+The website's CSS was updated to improve its appearance on desktop, tablet, and mobile devices.
+
+The responsive design includes:
+- Consistent spacing, colours, fonts, and backgrounds across the website.
+- Improved homepage layout and margins on smaller screens.
+- A more readable Sessions table on mobile devices.
+- Adjusted form and button layouts for smaller screen sizes.
+- Consistent header and footer styling.
+CSS media queries are used to adjust the layout for different screen sizes.
+
+MongoDB Database Integration:
+MongoDB Atlas is used as the cloud database for GymBuddy. It stores both workout session records and user account information.
+
+Database Connection:
+The database connection is managed through config/database.js.
+The connection string is stored in an environment variable named MONGODB_URI. 
+The dotenv package loads this variable when the application starts.
+
+The application connects to MongoDB using:
+mongoose.connect(process.env.MONGODB_URI)
+When the connection succeeds, a confirmation message is displayed in the terminal.
+
+Workout Session Model:
+The workout session schema is defined in models/Session.js.
+
+Each session contains the following fields:
+- type: String. Stores the workout category.
+- date: Date. Stores the date of the workout.
+- duration: Number. Stores the workout duration in minutes.
+- intensity: String. Stores the workout intensity level.
+- notes: String. Stores optional additional information about the workout.
+The schema includes validation rules to help maintain consistent workout records.
+
+User Model:
+The user model is defined in models/user.js.
+Passport Local Mongoose is used to support local user authentication. 
+The model is connected to MongoDB through Mongoose, allowing registered user accounts to be stored in the cloud database.
+
+Authentication Implementation:
+Passport.js is used to manage user authentication.
+The authentication configuration is located in app.js. 
+It configures Passport's local strategy, user serialization, and user deserialization.
+Express Session maintains the user's login session between requests. 
+This allows the application to identify authenticated users when they navigate between pages.
+Connect Flash is also configured to display temporary messages, such as login errors.
+
+The authentication routes are located in routes/auth.js and include:
+- GET /login: Displays the Login page.
+- POST /login: Processes the login form and authenticates the user.
+- GET /register: Displays the Register page.
+- POST /register: Creates a new user account.
+- GET /logout: Logs the user out.
+
+Application Routes:
+The application uses Express routes to display pages and process user and workout information.
+
+Homepage:
+- GET /: Displays the homepage.
+
+Authentication:
+- GET /login: Displays the Login page.
+- POST /login: Authenticates a user.
+- GET /register: Displays the Register page.
+- POST /register: Registers a new user.
+- GET /logout: Ends the user's login session.
+
+Workout Sessions:
+- GET /sessions: Displays the workout sessions.
+- GET /sessions/new: Displays the Log a Session form.
+- POST /sessions: Creates a new workout session.
+- GET /sessions/:id/edit: Displays the Edit Session form.
+- POST /sessions/:id/edit: Updates an existing workout session.
+- POST /sessions/:id/delete: Deletes an existing workout session.
+
+The Edit and Delete routes use authentication middleware to require users to be logged in.
+
+Deployment:
+GymBuddy was deployed using Render so that the application can be accessed online.
+
+The GitHub repository was connected to Render using the main branch. The application was configured with the following commands:
+
+Build Command:
+npm install
+
+Start Command:
+npm run start
+
+The MONGODB_URI environment variable was added to the Render service settings. 
+This allows the deployed application to connect to MongoDB Atlas without storing the database connection string in the public repository.
+
+The application uses Express and EJS to serve its pages and handle the backend functionality through the same Render web application service. 
+MongoDB Atlas is used as the separate cloud database provider.
+
+The live application can be accessed using the website link at the beginning of this README.
+
+Group Contributions:
+
+Member 1: Matthew Kiprenko
+
+- Implemented user login and registration using Passport.
+- Created and configured the user model for MongoDB Atlas authentication.
+- Updated the navigation bar to display Login when users are logged out and Logout when users are logged in.
+- Set up MongoDB Atlas.
+- Created Slide 1 of the presentation, including the team name, logo, student IDs, and course information.
+
+Member 2: Rohaan Khan
+
+- Implemented the Edit and Delete workout features.
+- Created the routes required to edit and delete workout sessions.
+- Created the Edit Session form.
+- Added a delete confirmation pop up that appears when users select Delete.
+- Styled the Edit and Delete buttons.
+- Tested the live website.
+- Created Slide 2 of the presentation, showing each team member's contributions.
+- Recorded the website demonstration for the presentation video.
+
+Member 3: Mariam Rasheed
+
+- Created a separate Sessions page and updated the Sessions navigation link in the header to direct users to it.
+- Added a GitHub icon to the footer.
+- Updated the header navigation to display the current page's link in bold.
+- Redesigned the homepage and added a Log In button that directs users to the Login page.
+- Protected the Edit and Delete actions so they are only displayed to logged in users.
+- Redesigned the website and improved its responsive design for different screen sizes.
+- Created the README file with external resource citations.
+- Created Slide 3 of the presentation, including team members' photographs, names, and roles.
+
+External Resources and References:
+The following external resources and documentation were used during the development of GymBuddy:
+- Express.js: https://expressjs.com/
+- Express Generator: https://expressjs.com/en/starter/generator.html
+- EJS: https://ejs.co/
+- MongoDB Atlas: https://www.mongodb.com/products/platform/atlas-database
+- Mongoose: https://mongoosejs.com/
+- dotenv: https://www.npmjs.com/package/dotenv
+- Passport.js: https://www.passportjs.org/
+- Passport Local: https://www.passportjs.org/packages/passport-local/
+- Passport Local Mongoose: https://www.npmjs.com/package/passport-local-mongoose
+- Express Session: https://www.npmjs.com/package/express-session
+- Connect Flash: https://www.npmjs.com/package/connect-flash
+- Bootstrap 5.3.3: https://getbootstrap.com/docs/5.3/getting-started/introduction/
+- Font Awesome: https://fontawesome.com/
+- Render: https://render.com/
