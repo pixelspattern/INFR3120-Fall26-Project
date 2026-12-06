@@ -35,6 +35,8 @@ router.post('/register', async(req,res,next)=>{
         req.login(newUser, err=> err ? next(err) : res.redirect('/sessions/new'));
     }catch(err){
         req.flash('error', err.message); //User with given username is registered
+        res.redirect('register'); //send them back to the form
+        
     }
 });
 
